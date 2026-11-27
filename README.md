@@ -40,11 +40,10 @@ Ikuti langkah berikut sekali saja agar GitHub Actions bisa mengunggah Shorts lan
 2. Pilih **Application type: Desktop app**, beri nama `yt-local-oauth` → **Create**.
 3. Klik **Download JSON** dan simpan sebagai `client_secret.json` di laptop Anda (**jangan pernah di-upload ke GitHub!**).
 
-### Langkah 4: Ambil `YOUTUBE_REFRESH_TOKEN` (Sekali Saja di Laptop)
-Jalankan helper ringan berikut di terminal laptop Anda:
+### Langkah 4: Ambil `YOUTUBE_REFRESH_TOKEN` (Sekali Saja di Laptop — Tanpa `pip install`!)
+Jalankan 1 perintah ringan berikut di terminal laptop Anda:
 ```bash
-pip install google-auth-oauthlib
-python3 scripts/setup_youtube_oauth.py ~/Downloads/client_secret.json
+python3 /home/sadam/yt-viral-lemo-cloud/scripts/setup_youtube_oauth.py ~/Downloads/client_secret*.json
 ```
 Browser akan terbuka → login ke akun Google channel YouTube Anda → klik **Continue / Allow** → terminal akan mencetak 3 nilai:
 - `YOUTUBE_CLIENT_ID`
