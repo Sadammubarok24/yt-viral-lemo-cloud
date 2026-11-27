@@ -1,0 +1,336 @@
+name: YouTube Shorts Viral 4K 120FPS Pipeline
+run-name: "YT-Shorts ${{ inputs.run_tag || 'auto' }} (${{ inputs.resolution || '2160x3840' }} @ ${{ inputs.fps || '120' }}fps)"
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_tag:
+        description: "ID unik job (otomatis dari Node-RED atau manual)"
+        required: false
+        default: "manual"
+        type: string
+      custom_topic:
+        description: "Kosongkan untuk riset tren AI viral otomatis, atau tulis topik custom"
+        required: false
+        default: ""
+        type: string
+      lang:
+        description: "Bahasa konten: id (Bahasa Indonesia semua kalangan) atau en"
+        required: false
+        default: "id"
+        type: choice
+        options:
+          - id
+          - en
+      voice:
+        description: "Suara edge-tts (kosongkan = default id-ID-ArdiNeural)"
+        required: false
+        default: "id-ID-ArdiNeural"
+        type: string
+      style:
+        description: "Style Lemo-Opuscar"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - dark-tech-keynote
+          - data-storytelling
+          - blueprint
+          - sci-fi-hologram-hud
+      resolution:
+        description: "Resolusi render master (default 4K portrait 2160x3840)"
+        required: false
+        default: "2160x3840"
+        type: choice
+        options:
+          - 2160x3840
+          - 1440x2560
+          - 1080x1920
+      fps:
+        description: "Master frame rate render di cloud (default 120 FPS)"
+        required: false
+        default: "120"
+        type: choice
+        options:
+          - "120"
+          - "60"
+      privacy:
+        description: "Status privasi YouTube saat upload"
+        required: false
+        default: "public"
+        type: choice
+        options:
+          - public
+          - unlisted
+          - private
+      dry_run:
+        description: "true = uji riset + script + render 4K tanpa upload ke YouTube"
+        required: false
+        default: false
+        type: boolean
+      test_duration:
+        description: "0 = durasi penuh (35-45 dtk); isi angka misal 8 untuk uji cepat"
+        required: false
+        default: "0"
+        type: string
+
+permissions:
+  contents: write
+
+env:
+  LEMO_LIB: /home/runner/lemo-opuscar
+  FFMPEG_DIR: /home/runner/ffmpeg7
+
+jobs:
+  prepare:
+    name: "1. Deep Viral Research, Script, Audio & Safe-Zone QC"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Python deps & system fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+          pip install -q -r requirements.txt
+
+      - name: Cache & setup Lemo-Opuscar library (core + headless browser)
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/lemo-opuscar
+            ~/.cache/ms-playwright
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Clone & install Lemo-Opuscar core if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/' '!/docs/cover.jpg' '!/styles/*/poster.jpg')
+          (cd "$LEMO_LIB" && npm install --no-audit --no-fund --loglevel=error && node node_modules/playwright-core/cli.js install chromium-headless-shell)
+
+      - name: Install Playwright OS shared libraries
+        run: |
+          sudo apt-get install -y -qq libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: "Agent 1 — 3-Layer Deep Viral Shorts Research"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: |
+          mkdir -p work
+          python3 agents/01a_yt_outlier_scanner.py --work-dir work --lang "${{ inputs.lang || 'id' }}"
+          python3 agents/01b_ai_trend_collector.py --work-dir work --history history/published_topics.json --custom-topic "${{ inputs.custom_topic || '' }}"
+          python3 agents/01c_viral_fusion_agent.py --work-dir work --lang "${{ inputs.lang || 'id' }}" --style "${{ inputs.style || 'auto' }}" --perf-memory history/performance_memory.json
+
+      - name: "Agent 2 — Viral Script, SEO & Critic Gate"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL || 'gemini-2.5-flash-lite' }}
+        run: |
+          python3 agents/02a_viral_script_agent.py --work-dir work --lang "${{ inputs.lang || 'id' }}"
+          python3 agents/02b_viral_critic_gate.py --work-dir work
+
+      - name: "Agent 3 — Lemo-Opuscar Parametric Spec, TTS, SFX Mix & Readcheck"
+        run: |
+          python3 agents/03_lemo_spec_agent.py --work-dir work --lang "${{ inputs.lang || 'id' }}" --voice "${{ inputs.voice || 'id-ID-ArdiNeural' }}" --style "${{ inputs.style || 'auto' }}"
+          python3 scripts/prepare_job.py --work-dir work --lemo-lib "$LEMO_LIB" --engines-dir engines --max-duration "${{ inputs.test_duration || '0' }}"
+          (cd "$LEMO_LIB" && node core/render/readcheck.mjs "$GITHUB_WORKSPACE/work/film" --size 1080x1920)
+          echo "=== TOKEN USAGE SUMMARY ==="
+          cat work/token_usage.json
+
+      - name: Upload prepared bundle for 16-shard render
+        uses: actions/upload-artifact@v4
+        with:
+          name: prepared-bundle
+          path: |
+            work/film
+            work/mix.wav
+            work/01_deep_viral_research.json
+            work/02_script_package.json
+            work/02b_critic_report.json
+            work/token_usage.json
+          retention-days: 1
+
+  render:
+    name: "2. 4K 120FPS Shard ${{ matrix.shard }}/16"
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg, fonts & browser shared libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Restore Lemo-Opuscar & Playwright cache
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/lemo-opuscar
+            ~/.cache/ms-playwright
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Fallback install Lemo-Opuscar if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/' '!/docs/cover.jpg' '!/styles/*/poster.jpg')
+          (cd "$LEMO_LIB" && npm install --no-audit --no-fund --loglevel=error && node node_modules/playwright-core/cli.js install chromium-headless-shell)
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: work
+
+      - name: Render shard ${{ matrix.shard }} @ ${{ inputs.resolution || '2160x3840' }} ${{ inputs.fps || '120' }}fps
+        run: |
+          mkdir -p segs
+          SHARD_PAD=$(printf "%02d" "${{ matrix.shard }}")
+          (cd "$LEMO_LIB" && node "$GITHUB_WORKSPACE/scripts/render_shard.mjs" "$GITHUB_WORKSPACE/work/film" \
+            --shard "${{ matrix.shard }}" --shards 16 \
+            --fps "${{ inputs.fps || '120' }}" \
+            --size "${{ inputs.resolution || '2160x3840' }}" \
+            --workers 3 \
+            --out "$GITHUB_WORKSPACE/segs/seg_${SHARD_PAD}.mp4")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: segs/seg_*.mp4
+          retention-days: 1
+          if-no-files-found: ignore
+
+  assemble_and_upload:
+    name: "3. 4K 60FPS Mastering & Direct YouTube Upload"
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python deps
+        run: pip install -q -r requirements.txt
+
+      - name: Restore Lemo-Opuscar cache (for official mux.sh)
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/lemo-opuscar
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Clone Lemo-Opuscar core if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/core/')
+
+      - name: Cache FFmpeg 7+ static build (required by Lemo mux.sh)
+        id: ff7_cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ffmpeg7
+          key: ffmpeg-7-static-v1-${{ runner.os }}
+
+      - name: Download FFmpeg 7+ static build if cache miss
+        if: steps.ff7_cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$FFMPEG_DIR"
+          curl -fsSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz" -o /tmp/ff7.tar.xz || \
+          curl -fsSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz" -o /tmp/ff7.tar.xz
+          tar -xJf /tmp/ff7.tar.xz -C /tmp
+          cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe "$FFMPEG_DIR/"
+          chmod +x "$FFMPEG_DIR/ffmpeg" "$FFMPEG_DIR/ffprobe"
+          rm -rf /tmp/ff7.tar.xz /tmp/ffmpeg-*
+
+      - name: Download prepared bundle & all 16 shards
+        uses: actions/download-artifact@v4
+        with:
+          name: prepared-bundle
+          path: work
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: segs
+          merge-multiple: true
+
+      - name: Master Native 4K 60 FPS (BT.709, -14 LUFS)
+        run: |
+          export PATH="$FFMPEG_DIR:$PATH"
+          ffmpeg -version | head -n 1
+          chmod +x scripts/master_4k60_yt.sh
+          ./scripts/master_4k60_yt.sh segs work/mix.wav out/yt_short_4k60.mp4 "$LEMO_LIB" 60
+
+      - name: Direct Upload to YouTube Shorts + Auto First Comment + Telegram Notify
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then DRY_FLAG="--dry-run"; fi
+          python3 scripts/upload_youtube.py \
+            --work-dir work \
+            --video out/yt_short_4k60.mp4 \
+            --privacy "${{ inputs.privacy || 'public' }}" \
+            --history history/published_topics.json \
+            $DRY_FLAG
+
+      - name: Save anti-duplicate topic history (only on real upload)
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/published_topics.json
+          git diff --cached --quiet || git commit -m "chore: record published YouTube Short [skip ci]"
+          git push
+
+      - name: Upload dry-run preview artifact (only when dry_run=true, 1-day retention)
+        if: inputs.dry_run == true
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-yt-short-4k60
+          path: |
+            out/yt_short_4k60.mp4
+            work/01_deep_viral_research.json
+            work/02_script_package.json
+            work/02b_critic_report.json
+            work/token_usage.json
+          retention-days: 1

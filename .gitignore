@@ -1,0 +1,16 @@
+# Build & Runtime artifacts
+work/
+build/
+out/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+
+# Local secrets (NEVER commit!)
+.env
+secrets.env
+client_secret.json
+youtube_token.json
+*.pem
+*.key

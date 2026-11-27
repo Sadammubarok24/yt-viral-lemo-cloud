@@ -1,0 +1,33 @@
+name: Weekly Closed-Loop Performance Learner
+
+on:
+  schedule:
+    - cron: "0 2 * * 0"  # Setiap Minggu 09:00 WIB (02:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+      - run: pip install -q google-api-python-client google-auth
+      - name: Analyze channel Shorts performance
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 scripts/learn_performance.py
+      - name: Commit updated performance memory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add history/performance_memory.json
+          git diff --cached --quiet || git commit -m "chore: update weekly YouTube performance memory [skip ci]"
+          git push
