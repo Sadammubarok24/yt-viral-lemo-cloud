@@ -13,7 +13,7 @@ import httpx
 DEFAULT_MODELS = [
     os.environ.get("GEMINI_MODEL", "gemini-2.5-flash-lite"),
     "gemini-2.5-flash",
-    "gemini-2.0-flash",
+    "gemini-3.8-flash",
 ]
 API_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 
@@ -84,12 +84,13 @@ def generate_json(
     }
 
     last_err: Exception | None = None
+    headers = {"Content-Type": "application/json", "x-goog-api-key": api_key}
     with httpx.Client(timeout=90.0) as client:
         for model in models:
-            url = f"{API_BASE}/{model}:generateContent?key={api_key}"
+            url = f"{API_BASE}/{model}:generateContent"
             for attempt in range(3):
                 try:
-                    resp = client.post(url, json=payload)
+                    resp = client.post(url, json=payload, headers=headers)
                     if resp.status_code == 404:
                         last_err = RuntimeError(f"Model {model} tidak tersedia (404)")
                         break
