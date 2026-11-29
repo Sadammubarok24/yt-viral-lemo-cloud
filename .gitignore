@@ -2,6 +2,10 @@
 work/
 build/
 out/
+films/*/out/
+films/*/stills/
+films/*/audio/voice_clips/
+films/*/audio/voiceover_master.wav
 __pycache__/
 *.pyc
 .venv/
