@@ -1,10 +1,31 @@
 {
-  "updated_at": null,
-  "videos_analyzed": 0,
-  "archetype_ranking": [],
-  "style_ranking": [],
-  "top_videos": [],
+  "updated_at": "2026-11-29T09:56:14.288344+00:00",
+  "videos_analyzed": 1,
+  "archetype_ranking": [
+    [
+      "micro_hack",
+      1212.0
+    ]
+  ],
+  "style_ranking": [
+    [
+      "sci-fi-hologram-hud",
+      1212.0
+    ]
+  ],
+  "top_videos": [
+    {
+      "title": "Bikin Game Sendiri Cuma 5 Menit Pakai AI #Shorts",
+      "archetype": "micro_hack",
+      "style": "sci-fi-hologram-hud",
+      "views": 1212,
+      "likes": 5,
+      "comments": 1
+    }
+  ],
   "top_insights": [
-    "Prioritaskan bahasa sederhana untuk semua kalangan, angka kontras di detik 0.0, dan penutup seamless loop tanpa kata perpisahan."
+    "Arketipe dengan rata-rata views tertinggi di channel ini: micro_hack (1212.0 views).",
+    "Style Lemo-Opuscar terkuat: sci-fi-hologram-hud (1212.0 views).",
+    "Video terpopuler sejauh ini: 'Bikin Game Sendiri Cuma 5 Menit Pakai AI #Shorts' (1212 views, 1 komentar)."
   ]
 }
