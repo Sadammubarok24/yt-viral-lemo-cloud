@@ -1,0 +1,161 @@
+[
+  {
+    "id": "s01_hook",
+    "scene": 1,
+    "label": "HOOK — Jual Eiffel 2x",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+1Hz",
+    "gap_after": 0.03,
+    "tts_text": "Pria ini berhasil menjual Menara Eiffel yang bukan miliknya, bukan sekali, tapi dua kali!",
+    "caption": "Jual Menara Eiffel — DUA KALI!",
+    "sub_chunks": [
+      "Pria ini berhasil menjual Menara Eiffel",
+      "yang bukan miliknya...",
+      "bukan sekali, tapi DUA KALI!"
+    ]
+  },
+  {
+    "id": "s02_koran",
+    "scene": 2,
+    "label": "SPARK — Koran Paris 1925",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.04,
+    "tts_text": "Tahun sembilan belas dua puluh lima, Victor Lustig membaca berita kecil di koran Paris: perawatan Menara Eiffel bikin pemerintah tekor.",
+    "caption": "PARIS, 1925 — KORAN RAHASIA",
+    "sub_chunks": [
+      "Tahun 1925, Victor Lustig membaca koran Paris:",
+      "biaya perawatan Menara Eiffel",
+      "bikin pemerintah Prancis tekor."
+    ]
+  },
+  {
+    "id": "s03_rencana",
+    "scene": 3,
+    "label": "CON — Surat Kementerian Palsu",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.04,
+    "tts_text": "Dia memalsukan surat kementerian, menyamar jadi pejabat tinggi, lalu mengundang enam bandar besi tua ke hotel termewah Paris.",
+    "caption": "SURAT KEMENTERIAN PALSU",
+    "sub_chunks": [
+      "Dia memalsukan surat kementerian,",
+      "menyamar jadi pejabat tinggi,",
+      "lalu mengundang 6 bandar besi tua ke hotel mewah."
+    ]
+  },
+  {
+    "id": "s04_bisikan",
+    "scene": 4,
+    "label": "PITCH — Rahasia Negara",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "-1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Bisikannya mematikan: Menara Eiffel akan dibongkar diam-diam, dan tujuh ribu ton besinya dijual rahasia agar rakyat tak mengamuk.",
+    "caption": "7.300 TON BESI RAHASIA",
+    "sub_chunks": [
+      "Bisikannya mematikan: Menara Eiffel dibongkar,",
+      "7.300 ton besinya dijual rahasia",
+      "agar rakyat Paris tak mengamuk."
+    ]
+  },
+  {
+    "id": "s05_poisson",
+    "scene": 5,
+    "label": "RE-HOOK — André Poisson",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Satu mangsa langsung terpancing: André Poisson, pengusaha baru yang haus pengakuan. Ironisnya, dalam bahasa Prancis, Poisson berarti ikan.",
+    "caption": "ANDRÉ POISSON = 'IKAN'",
+    "sub_chunks": [
+      "Satu mangsa terpancing: André Poisson,",
+      "pengusaha baru yang haus pengakuan.",
+      "Ironisnya, 'Poisson' artinya IKAN!"
+    ]
+  },
+  {
+    "id": "s06_suap",
+    "scene": 6,
+    "label": "TWIST 1 — Minta Uang Suap!",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Saat Poisson mulai curiga, Lustig memainkan trik psikologi paling jenius. Dia pura-pura mengeluh gaji pejabat kecil, lalu meminta uang suap!",
+    "caption": "TRIK PSIKOLOGI: MINTA SUAP",
+    "sub_chunks": [
+      "Saat Poisson curiga, Lustig main trik jenius:",
+      "pura-pura mengeluh gaji pejabat kecil,",
+      "lalu meminta UANG SUAP!"
+    ]
+  },
+  {
+    "id": "s07_kabur",
+    "scene": 7,
+    "label": "PAYOFF — Kabur ke Wina",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.05,
+    "tts_text": "Poisson langsung percaya, sebab pejabat korup terasa asli! Koper penuh uang franc berpindah tangan, dan Lustig kabur naik kereta ke Wina.",
+    "caption": "70.000 FRANC → KERETA WINA",
+    "sub_chunks": [
+      "Poisson langsung percaya — pejabat korup terasa asli!",
+      "Koper 70.000 franc berpindah tangan,",
+      "Lustig kabur naik kereta ke Wina."
+    ]
+  },
+  {
+    "id": "s08_malu",
+    "scene": 8,
+    "label": "SILENCE — Terlalu Malu Melapor",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+10%",
+    "pitch": "-1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Anehnya, berhari-hari tak ada berita di koran. Poisson terlalu malu melapor ke polisi, takut jadi bahan tertawaan seluruh Paris.",
+    "caption": "TERLALU MALU MELAPOR",
+    "sub_chunks": [
+      "Anehnya, tak ada berita di koran.",
+      "Poisson terlalu malu melapor polisi,",
+      "takut ditertawakan seluruh Paris."
+    ]
+  },
+  {
+    "id": "s09_duakali",
+    "scene": 9,
+    "label": "CLIMAX — Jual Sekali Lagi!",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+13%",
+    "pitch": "+1Hz",
+    "gap_after": 0.03,
+    "tts_text": "Melihat itu, Lustig nekat balik ke Paris dan menjual Menara Eiffel sekali lagi, sebelum nyaris tertangkap lalu kabur ke Amerika.",
+    "caption": "DIJUAL LAGI — KALI KEDUA!",
+    "sub_chunks": [
+      "Lustig nekat balik ke Paris,",
+      "menjual Menara Eiffel SEKALI LAGI!",
+      "Nyaris tertangkap, lalu kabur ke Amerika."
+    ]
+  },
+  {
+    "id": "s10_loop",
+    "scene": 10,
+    "label": "SEAMLESS LOOP — Kembali ke Hook",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "+0Hz",
+    "gap_after": 0.0,
+    "tts_text": "Rasa malu korban justru jadi tameng paling sempurna, dan itulah kisah gila bagaimana...",
+    "caption": "TAMENG PALING SEMPURNA...",
+    "sub_chunks": [
+      "Rasa malu korban jadi tameng sempurna,",
+      "dan itulah kisah gila bagaimana..."
+    ]
+  }
+]

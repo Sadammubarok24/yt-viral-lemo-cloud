@@ -1,0 +1,9 @@
+# CREDITS — Pria yang Menjual Menara Eiffel Dua Kali (1925)
+
+- **Visual Style & Rendering Engine:** Custom `Lautrec Belle Époque Lithograph · 2D` (`styles/lautrec-lithograph/lautrec.js`), built on Lemo-Opuscar core helpers (`/core/lib.js`, MIT License).
+- **Fonts (OFL 1.1, bundled in Lemo-Opuscar `/core/fonts/`):**
+  - `IM Fell English` — Igino Marini (SIL Open Font License 1.1)
+  - `Lilita One` — Juan Montoreano (SIL Open Font License 1.1)
+- **Voice Narration:** Microsoft Neural TTS (`id-ID-ArdiNeural`) via `edge-tts`, post-processed for zero-dead-air pacing.
+- **Music & Foley:** 100% original procedural Belle Époque Parisian cabaret/heist score and foley synthesized in `mix.py` using `core/audio/sfx.py` (MIT License) + NumPy/SciPy.
+- **Historical Facts:** Public-domain historical record (Victor Lustig & André Poisson, Paris 1925).
