@@ -1,0 +1,198 @@
+{
+  "total_duration_s": 46.96,
+  "sample_rate": 48000,
+  "voice": "id-ID-ArdiNeural",
+  "master_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voiceover_master.wav",
+  "total_dead_air_removed_s": 14.814,
+  "scenes": [
+    {
+      "id": "s01_hook",
+      "scene": 1,
+      "label": "HOOK — Membelah Gunung Sendirian",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+12%",
+      "pitch": "+0Hz",
+      "gap_after": 0.03,
+      "tts_text": "Pria miskin ini membelah sebuah gunung batu sendirian, hanya bermodalkan satu palu dan pahat!",
+      "sub_chunks": [
+        "Pria miskin ini membelah gunung batu sendirian,",
+        "hanya bermodalkan satu palu dan pahat!"
+      ],
+      "t0": 0.0,
+      "voice_end": 3.682,
+      "t1": 3.712,
+      "raw_dur": 5.064,
+      "clean_dur": 3.682,
+      "dead_air_cut_s": 1.382,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s01_hook.wav"
+    },
+    {
+      "id": "s02_tragedi",
+      "scene": 2,
+      "label": "TRAGEDI 1959 — Falguni Devi",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+11%",
+      "pitch": "-1Hz",
+      "gap_after": 0.04,
+      "tts_text": "Namanya Dashrath Manjhi dari desa terpencil Gehlaur, India. Tahun sembilan belas lima puluh sembilan, istrinya terjatuh dari tebing curam ini.",
+      "sub_chunks": [
+        "Dashrath Manjhi dari desa terpencil Gehlaur, India.",
+        "Tahun 1959, istrinya terjatuh dari tebing curam ini."
+      ],
+      "t0": 3.712,
+      "voice_end": 9.953,
+      "t1": 9.993,
+      "raw_dur": 8.568,
+      "clean_dur": 6.241,
+      "dead_air_cut_s": 2.327,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s02_tragedi.wav"
+    },
+    {
+      "id": "s03_jarak",
+      "scene": 3,
+      "label": "KONFLIK — 55 km Memutar Bukit",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+11%",
+      "pitch": "-1Hz",
+      "gap_after": 0.04,
+      "tts_text": "Karena bukit batu memutus jalan, jarak ke rumah sakit terdekat harus memutar lima puluh lima kilometer, dan istrinya wafat sebelum tertolong.",
+      "sub_chunks": [
+        "Bukit batu memutus jalan ke rumah sakit sejauh 55 km,",
+        "istrinya wafat sebelum sempat tertolong."
+      ],
+      "t0": 9.993,
+      "voice_end": 15.817,
+      "t1": 15.857,
+      "raw_dur": 7.344,
+      "clean_dur": 5.824,
+      "dead_air_cut_s": 1.52,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s03_jarak.wav"
+    },
+    {
+      "id": "s04_sumpah",
+      "scene": 4,
+      "label": "SUMPAH 1960 — Palu & Pahat",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+12%",
+      "pitch": "+0Hz",
+      "gap_after": 0.04,
+      "tts_text": "Hancur tapi tak menyerah, sejak tahun sembilan belas enam puluh dia bersumpah menaklukkan gunung itu agar tak ada lagi warga yang senasib.",
+      "sub_chunks": [
+        "Sejak 1960, dia bersumpah menaklukkan gunung itu",
+        "agar tak ada lagi warga yang bernasib sama."
+      ],
+      "t0": 15.857,
+      "voice_end": 21.104,
+      "t1": 21.144,
+      "raw_dur": 6.552,
+      "clean_dur": 5.247,
+      "dead_air_cut_s": 1.305,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s04_sumpah.wav"
+    },
+    {
+      "id": "s05_ejekan",
+      "scene": 5,
+      "label": "PERJUANGAN — Dicap Orang Gila",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+12%",
+      "pitch": "+0Hz",
+      "gap_after": 0.04,
+      "tts_text": "Awalnya seluruh desa mengejeknya gila. Namun setiap fajar hingga malam, hantaman palunya tak pernah berhenti mengikis batu cadas.",
+      "sub_chunks": [
+        "Awalnya seluruh desa mengejeknya gila.",
+        "Namun setiap fajar, hantaman palunya tak pernah berhenti."
+      ],
+      "t0": 21.144,
+      "voice_end": 26.798,
+      "t1": 26.838,
+      "raw_dur": 7.776,
+      "clean_dur": 5.654,
+      "dead_air_cut_s": 2.122,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s05_ejekan.wav"
+    },
+    {
+      "id": "s06_22tahun",
+      "scene": 6,
+      "label": "ESKALASI — 22 Tahun Tanpa Henti",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+12%",
+      "pitch": "+1Hz",
+      "gap_after": 0.04,
+      "tts_text": "Dua puluh dua tahun berlalu tanpa bantuan pemerintah sedikit pun. Satu demi satu bongkahan batu akhirnya berubah menjadi jalan nyata.",
+      "sub_chunks": [
+        "22 tahun berlalu tanpa bantuan siapa pun.",
+        "Batu cadas perlahan berubah menjadi jalan nyata."
+      ],
+      "t0": 26.838,
+      "voice_end": 32.535,
+      "t1": 32.575,
+      "raw_dur": 7.488,
+      "clean_dur": 5.697,
+      "dead_air_cut_s": 1.791,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s06_22tahun.wav"
+    },
+    {
+      "id": "s07_puncak",
+      "scene": 7,
+      "label": "ORBIT FASE 1 — Tiba di Puncak 1982",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+11%",
+      "pitch": "+1Hz",
+      "gap_after": 0.04,
+      "tts_text": "Tahun sembilan belas delapan puluh dua, gunung itu resmi terbelah: panjang seratus sepuluh meter, lebar sembilan meter, dan dalam hampir delapan meter!",
+      "sub_chunks": [
+        "Tahun 1982, gunung resmi terbelah sepanjang 110 meter,",
+        "lebar 9 meter, dan dalam hampir 8 meter!"
+      ],
+      "t0": 32.575,
+      "voice_end": 38.463,
+      "t1": 38.503,
+      "raw_dur": 8.04,
+      "clean_dur": 5.888,
+      "dead_air_cut_s": 2.152,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s07_puncak.wav"
+    },
+    {
+      "id": "s08_lembah",
+      "scene": 8,
+      "label": "ORBIT FASE 2 — 55 km Jadi 15 km",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+11%",
+      "pitch": "+1Hz",
+      "gap_after": 0.04,
+      "tts_text": "Jarak ke kota dan rumah sakit langsung terpangkas dari lima puluh lima kilometer menjadi lima belas kilometer saja bagi ribuan warga.",
+      "sub_chunks": [
+        "Jarak ke rumah sakit terpangkas dari 55 km",
+        "menjadi hanya 15 km bagi ribuan warga."
+      ],
+      "t0": 38.503,
+      "voice_end": 43.843,
+      "t1": 43.883,
+      "raw_dur": 6.288,
+      "clean_dur": 5.34,
+      "dead_air_cut_s": 0.948,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s08_lembah.wav"
+    },
+    {
+      "id": "s09_loop",
+      "scene": 9,
+      "label": "SEAMLESS LOOP — Bukti Nyata",
+      "voice": "id-ID-ArdiNeural",
+      "rate": "+11%",
+      "pitch": "+0Hz",
+      "gap_after": 0.0,
+      "tts_text": "Sejarah mencatatnya sebagai Manusia Gunung, bukti nyata bagaimana...",
+      "sub_chunks": [
+        "Sejarah mencatatnya sebagai Manusia Gunung,",
+        "bukti nyata bagaimana..."
+      ],
+      "t0": 43.883,
+      "voice_end": 46.96,
+      "t1": 46.96,
+      "raw_dur": 4.344,
+      "clean_dur": 3.077,
+      "dead_air_cut_s": 1.267,
+      "clip_wav": "/home/sadam/yt-viral-lemo-cloud/films/membelah-gunung-22-tahun/audio/voice_clips/s09_loop.wav"
+    }
+  ]
+}

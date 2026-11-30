@@ -1,0 +1,128 @@
+[
+  {
+    "id": "s01_hook",
+    "scene": 1,
+    "label": "HOOK — Membelah Gunung Sendirian",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.03,
+    "tts_text": "Pria miskin ini membelah sebuah gunung batu sendirian, hanya bermodalkan satu palu dan pahat!",
+    "sub_chunks": [
+      "Pria miskin ini membelah gunung batu sendirian,",
+      "hanya bermodalkan satu palu dan pahat!"
+    ]
+  },
+  {
+    "id": "s02_tragedi",
+    "scene": 2,
+    "label": "TRAGEDI 1959 — Falguni Devi",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "-1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Namanya Dashrath Manjhi dari desa terpencil Gehlaur, India. Tahun sembilan belas lima puluh sembilan, istrinya terjatuh dari tebing curam ini.",
+    "sub_chunks": [
+      "Dashrath Manjhi dari desa terpencil Gehlaur, India.",
+      "Tahun 1959, istrinya terjatuh dari tebing curam ini."
+    ]
+  },
+  {
+    "id": "s03_jarak",
+    "scene": 3,
+    "label": "KONFLIK — 55 km Memutar Bukit",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "-1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Karena bukit batu memutus jalan, jarak ke rumah sakit terdekat harus memutar lima puluh lima kilometer, dan istrinya wafat sebelum tertolong.",
+    "sub_chunks": [
+      "Bukit batu memutus jalan ke rumah sakit sejauh 55 km,",
+      "istrinya wafat sebelum sempat tertolong."
+    ]
+  },
+  {
+    "id": "s04_sumpah",
+    "scene": 4,
+    "label": "SUMPAH 1960 — Palu & Pahat",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.04,
+    "tts_text": "Hancur tapi tak menyerah, sejak tahun sembilan belas enam puluh dia bersumpah menaklukkan gunung itu agar tak ada lagi warga yang senasib.",
+    "sub_chunks": [
+      "Sejak 1960, dia bersumpah menaklukkan gunung itu",
+      "agar tak ada lagi warga yang bernasib sama."
+    ]
+  },
+  {
+    "id": "s05_ejekan",
+    "scene": 5,
+    "label": "PERJUANGAN — Dicap Orang Gila",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "gap_after": 0.04,
+    "tts_text": "Awalnya seluruh desa mengejeknya gila. Namun setiap fajar hingga malam, hantaman palunya tak pernah berhenti mengikis batu cadas.",
+    "sub_chunks": [
+      "Awalnya seluruh desa mengejeknya gila.",
+      "Namun setiap fajar, hantaman palunya tak pernah berhenti."
+    ]
+  },
+  {
+    "id": "s06_22tahun",
+    "scene": 6,
+    "label": "ESKALASI — 22 Tahun Tanpa Henti",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+12%",
+    "pitch": "+1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Dua puluh dua tahun berlalu tanpa bantuan pemerintah sedikit pun. Satu demi satu bongkahan batu akhirnya berubah menjadi jalan nyata.",
+    "sub_chunks": [
+      "22 tahun berlalu tanpa bantuan siapa pun.",
+      "Batu cadas perlahan berubah menjadi jalan nyata."
+    ]
+  },
+  {
+    "id": "s07_puncak",
+    "scene": 7,
+    "label": "ORBIT FASE 1 — Tiba di Puncak 1982",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "+1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Tahun sembilan belas delapan puluh dua, gunung itu resmi terbelah: panjang seratus sepuluh meter, lebar sembilan meter, dan dalam hampir delapan meter!",
+    "sub_chunks": [
+      "Tahun 1982, gunung resmi terbelah sepanjang 110 meter,",
+      "lebar 9 meter, dan dalam hampir 8 meter!"
+    ]
+  },
+  {
+    "id": "s08_lembah",
+    "scene": 8,
+    "label": "ORBIT FASE 2 — 55 km Jadi 15 km",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "+1Hz",
+    "gap_after": 0.04,
+    "tts_text": "Jarak ke kota dan rumah sakit langsung terpangkas dari lima puluh lima kilometer menjadi lima belas kilometer saja bagi ribuan warga.",
+    "sub_chunks": [
+      "Jarak ke rumah sakit terpangkas dari 55 km",
+      "menjadi hanya 15 km bagi ribuan warga."
+    ]
+  },
+  {
+    "id": "s09_loop",
+    "scene": 9,
+    "label": "SEAMLESS LOOP — Bukti Nyata",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+11%",
+    "pitch": "+0Hz",
+    "gap_after": 0.0,
+    "tts_text": "Sejarah mencatatnya sebagai Manusia Gunung, bukti nyata bagaimana...",
+    "sub_chunks": [
+      "Sejarah mencatatnya sebagai Manusia Gunung,",
+      "bukti nyata bagaimana..."
+    ]
+  }
+]

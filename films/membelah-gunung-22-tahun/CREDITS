@@ -1,0 +1,10 @@
+# CREDITS — Pria yang Membelah Gunung 22 Tahun (Dashrath Manjhi, 1960–1982)
+
+- **3D Engine & Rendering:** Custom `1970s 35mm Realism · 3D Sunrise` scene built with Three.js r170 (MIT License) + Lemo-Opuscar core helpers (`/core/lib.js`, MIT License).
+- **Procedural Textures & Shaders:** 100% procedural Canvas 2D PBR matte textures (`textures.js`), GLSL sunrise sky dome (`sky.js`), and 1970s Kodak 35mm filmic grade & conditional lens flare shader (`grade35mm.js`).
+- **Fonts (OFL 1.1, bundled in Lemo-Opuscar `/core/fonts/`):**
+  - `IM Fell English` — Igino Marini (SIL Open Font License 1.1)
+  - `Lilita One` — Juan Montoreano (SIL Open Font License 1.1)
+- **Voice Narration:** Microsoft Neural TTS (`id-ID-ArdiNeural`) via `edge-tts`, post-processed for zero-dead-air pacing.
+- **Music & Foley:** 100% original procedural 1970s cinema score (warm low brass/horn swell, dusty footsteps, hammer-on-chisel rock clinks, sunrise wind) synthesized in `mix.py` via `core/audio/sfx.py` (MIT License) + NumPy/SciPy.
+- **Historical Facts:** Public-domain historical record (Dashrath Manjhi, Gehlaur village, Gaya district, Bihar, India, 1959–1982).

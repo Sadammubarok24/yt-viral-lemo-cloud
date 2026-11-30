@@ -1,0 +1,263 @@
+name: Render 1970s 35mm 3D 4K 60FPS Preview (No Upload)
+run-name: "35mm-3D-4K60 ${{ inputs.film_dir || 'films/membelah-gunung-22-tahun' }} (${{ inputs.resolution || '2160x3840' }} @ ${{ inputs.fps || '60' }}fps)"
+
+on:
+  push:
+    tags:
+      - "render-3d-4k60-*"
+  workflow_dispatch:
+    inputs:
+      film_dir:
+        description: "Folder proyek film 3D Lemo-Opuscar di repo"
+        required: false
+        default: "films/membelah-gunung-22-tahun"
+        type: string
+      resolution:
+        description: "Resolusi render master (default 4K portrait 2160x3840)"
+        required: false
+        default: "2160x3840"
+        type: choice
+        options:
+          - 2160x3840
+          - 1440x2560
+          - 1080x1920
+      fps:
+        description: "Frame rate master (default 60 FPS)"
+        required: false
+        default: "60"
+        type: choice
+        options:
+          - "60"
+          - "30"
+
+permissions:
+  contents: write
+
+env:
+  LEMO_LIB: /home/runner/lemo-opuscar
+  FFMPEG_DIR: /home/runner/ffmpeg7
+  LEMO_ANGLE: swiftshader
+  FILM_DIR: ${{ inputs.film_dir || 'films/membelah-gunung-22-tahun' }}
+  RES: ${{ inputs.resolution || '2160x3840' }}
+  FPS: ${{ inputs.fps || '60' }}
+
+jobs:
+  prepare_audio:
+    name: "1. Zero-Dead-Air VO + 1970s Cinema Score & Foley Mix"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python audio deps
+        run: pip install -q numpy scipy soundfile
+
+      - name: Restore Lemo-Opuscar cache
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/lemo-opuscar
+            ~/.cache/ms-playwright
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Clone Lemo-Opuscar core if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/' '!/docs/cover.jpg' '!/styles/*/poster.jpg')
+
+      - name: Build exact zero-dead-air VO + 1970s Sunrise Cinema stereo mix
+        run: |
+          python3 "$FILM_DIR/build_vo.py" --dir "$FILM_DIR" --process
+          python3 "$FILM_DIR/mix.py" --proj "$FILM_DIR" --lemo-lib "$LEMO_LIB"
+          mkdir -p audio_stage
+          cp "$FILM_DIR/out/mix.wav" audio_stage/mix.wav
+          cp "$FILM_DIR/subtitles_id.srt" audio_stage/subtitles_id.srt
+          cp "$FILM_DIR/audio/voiceover_manifest.json" audio_stage/voiceover_manifest.json
+          ls -lh audio_stage/
+
+      - name: Upload audio bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: cinema35mm-audio-bundle
+          path: audio_stage/
+          retention-days: 2
+
+  render_shards:
+    name: "2. 4K 60FPS 3D Shard ${{ matrix.shard }}/20"
+    needs: prepare_audio
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg, fonts & browser shared libs
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || \
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Restore Lemo-Opuscar & Playwright cache
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            /home/runner/lemo-opuscar
+            ~/.cache/ms-playwright
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Fallback install Lemo-Opuscar if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/*' '!/styles/*/demo/' '!/styleboard/' '!/docs/readme/' '!/docs/cover.jpg' '!/styles/*/poster.jpg')
+          (cd "$LEMO_LIB" && npm install --no-audit --no-fund --loglevel=error && node node_modules/playwright-core/cli.js install chromium-headless-shell)
+
+      - name: Render 3D shard ${{ matrix.shard }}/20 @ ${{ env.RES }} ${{ env.FPS }}fps (SwiftShader WebGL2)
+        run: |
+          mkdir -p segs
+          SHARD_PAD=$(printf "%02d" "${{ matrix.shard }}")
+          (cd "$LEMO_LIB" && LEMO_ANGLE=swiftshader node "$GITHUB_WORKSPACE/scripts/render_shard.mjs" "$GITHUB_WORKSPACE/$FILM_DIR" \
+            --shard "${{ matrix.shard }}" --shards 20 \
+            --fps "$FPS" \
+            --size "$RES" \
+            --workers 2 \
+            --out "$GITHUB_WORKSPACE/segs/seg_${SHARD_PAD}.mp4")
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cinema35mm-shard-${{ matrix.shard }}
+          path: segs/seg_*.mp4
+          retention-days: 1
+          if-no-files-found: ignore
+
+  master_4k60_preview:
+    name: "3. Master 4K 60FPS (-14 LUFS, BT.709) & QC (NO YouTube Upload)"
+    needs: render_shards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore Lemo-Opuscar cache (for official mux.sh)
+        id: lemo_cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/lemo-opuscar
+          key: lemo-opuscar-v1-${{ runner.os }}
+
+      - name: Clone Lemo-Opuscar core if cache miss
+        if: steps.lemo_cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch main \
+            https://github.com/lemomo-ai/lemo-opuscar.git "$LEMO_LIB"
+          (cd "$LEMO_LIB" && git sparse-checkout set --no-cone '/core/')
+
+      - name: Cache FFmpeg 7+ static build (required by Lemo mux.sh)
+        id: ff7_cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ffmpeg7
+          key: ffmpeg-7-static-v1-${{ runner.os }}
+
+      - name: Download FFmpeg 7+ static build if cache miss
+        if: steps.ff7_cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$FFMPEG_DIR"
+          curl -fsSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-n7.1-latest-linux64-gpl-7.1.tar.xz" -o /tmp/ff7.tar.xz || \
+          curl -fsSL "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl-7.1.tar.xz" -o /tmp/ff7.tar.xz
+          tar -xJf /tmp/ff7.tar.xz -C /tmp
+          cp /tmp/ffmpeg-*/bin/ffmpeg /tmp/ffmpeg-*/bin/ffprobe "$FFMPEG_DIR/"
+          chmod +x "$FFMPEG_DIR/ffmpeg" "$FFMPEG_DIR/ffprobe"
+          rm -rf /tmp/ff7.tar.xz /tmp/ffmpeg-*
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: cinema35mm-audio-bundle
+          path: audio_bundle
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cinema35mm-shard-*
+          path: segs
+          merge-multiple: true
+
+      - name: Master Native 4K 60FPS & Run Lemo-Opuscar QC (NO YouTube Upload)
+        run: |
+          export PATH="$FFMPEG_DIR:$PATH"
+          mkdir -p out
+          chmod +x scripts/master_4k60_yt.sh
+          ./scripts/master_4k60_yt.sh segs audio_bundle/mix.wav out/membelah_gunung_22_tahun_4k60.mp4 "$LEMO_LIB" "$FPS"
+
+          # Extract poster at Summit Orbit Panorama peak (t=45.5s)
+          ffmpeg -y -loglevel error -ss 45.5 -i out/membelah_gunung_22_tahun_4k60.mp4 -frames:v 1 -q:v 2 out/poster.jpg
+
+          # QC Report: ffprobe + blackdetect + ebur128 loudness verification
+          {
+            echo "=== FFPROBE ==="
+            ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,color_space -show_entries format=duration,size -of default=noprint_wrappers=1 out/membelah_gunung_22_tahun_4k60.mp4
+            echo ""
+            echo "=== BLACKDETECT (expect empty) ==="
+            ffmpeg -hide_banner -i out/membelah_gunung_22_tahun_4k60.mp4 -vf "blackdetect=d=0.1:pix_th=0.08" -an -f null - 2>&1 | grep -i blackdetect || echo "ZERO BLACK FRAMES DETECTED"
+            echo ""
+            echo "=== EBUR128 LOUDNESS SUMMARY ==="
+            ffmpeg -hide_banner -i out/membelah_gunung_22_tahun_4k60.mp4 -af ebur128=peak=true -vn -f null - 2>&1 | tail -n 14
+          } | tee out/qc_report.txt
+
+      - name: Upload 4K 60FPS Preview Artifact (7-day retention — NOT uploaded to YouTube)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mountain-man-35mm-3d-4k60-preview
+          path: |
+            out/membelah_gunung_22_tahun_4k60.mp4
+            out/poster.jpg
+            out/qc_report.txt
+            audio_bundle/subtitles_id.srt
+          retention-days: 7
+
+      - name: Attach 4K 60FPS Preview to GitHub Pre-Release (for 1-click viewing — NOT uploaded to YouTube)
+        if: startsWith(github.ref, 'refs/tags/render-3d-4k60-')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          gh release delete "$TAG" --yes 2>/dev/null || true
+          gh release create "$TAG" \
+            out/membelah_gunung_22_tahun_4k60.mp4 \
+            out/poster.jpg \
+            out/qc_report.txt \
+            audio_bundle/subtitles_id.srt \
+            --prerelease \
+            --title "Preview 4K 60FPS — Membelah Gunung 22 Tahun ($TAG)" \
+            --notes "Render preview 3D 1970s 35mm Realism Sunrise 4K 60 FPS (BT.709, -14 LUFS). Belum di-upload ke YouTube Shorts — menunggu keputusan user."
+
+      - name: Send Telegram Preview Notification (optional, NO YouTube upload)
+        if: success()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            DL_URL="https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            if [[ "$GITHUB_REF" == refs/tags/render-3d-4k60-* ]]; then
+              DL_URL="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${GITHUB_REF_NAME}"
+            fi
+            MSG="🎬 <b>PREVIEW 3D 1970s 35mm 4K 60FPS SELESAI (BELUM UPLOAD YOUTUBE)</b>%0A📌 <b>Judul:</b> Pria Ini Membelah Gunung 22 Tahun Sendirian!%0A🎥 <b>Style:</b> 1970s 35mm Realism 3D Sunrise (Steadicam + Orbit)%0A🔗 <b>Tonton/Unduh Preview:</b> ${DL_URL}"
+            curl -fsS -X POST "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              -d "parse_mode=HTML" \
+              -d "text=${MSG}" || true
+          fi
