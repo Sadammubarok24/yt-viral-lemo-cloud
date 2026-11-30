@@ -51,12 +51,12 @@ export function createSunriseSky(sunDir) {
 
       float fbm(vec2 p) {
         float v = 0.0;
-        float a = 0.5;
+        float a = 0.55;
         mat2 m = mat2(0.8, 0.6, -0.6, 0.8);
-        for (int i = 0; i < 5; i++) {
+        for (int i = 0; i < 3; i++) {
           v += a * noise(p);
-          p = m * p * 2.02 + vec2(17.1, 31.7);
-          a *= 0.5;
+          p = m * p * 2.05 + vec2(17.1, 31.7);
+          a *= 0.48;
         }
         return v;
       }

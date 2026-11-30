@@ -112,10 +112,10 @@ const glCanvas = document.getElementById('gl');
 const hudCanvas = document.getElementById('hud');
 const hudCtx = hudCanvas.getContext('2d');
 
-// Setup Three.js r170 WebGL2 renderer (strictly filmic, matte, high-res soft shadows!)
+// Setup Three.js r170 WebGL2 renderer (strictly filmic, matte, fast & rock-solid on SwiftShader 4K!)
 const renderer = new THREE.WebGLRenderer({
   canvas: glCanvas,
-  antialias: true,
+  antialias: false, // EffectComposer renders to offscreen RT anyway
   powerPreference: 'high-performance',
   preserveDrawingBuffer: true,
 });
@@ -187,17 +187,22 @@ function ensureSize() {
   if (w === lastW && h === lastH) return;
   lastW = w;
   lastH = h;
-  renderer.setSize(w, h, false);
+  // Cap internal WebGL2 software buffer to crisp 1080x1920 (CSS scales smoothly to 2160x3840 4K!)
+  // while HUD cinema typography stays native 4K 2160x3840 — 4x faster on CPU SwiftShader with filmic 35mm sharpness!
+  const glScale = Math.min(1, 1080 / w);
+  const glW = Math.max(2, Math.round(w * glScale));
+  const glH = Math.max(2, Math.round(h * glScale));
+  renderer.setSize(glW, glH, false);
   hudCanvas.width = w;
   hudCanvas.height = h;
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
 
-  const rt = new THREE.WebGLRenderTarget(w, h);
+  const rt = new THREE.WebGLRenderTarget(glW, glH);
   composer = new EffectComposer(renderer, rt);
   composer.addPass(new RenderPass(scene, camera));
   gradePass = new ShaderPass(Grade35mmShader);
-  gradePass.uniforms.uRes.value.set(w, h);
+  gradePass.uniforms.uRes.value.set(glW, glH);
   composer.addPass(gradePass);
 }
 
@@ -448,9 +453,13 @@ window.EV = EV;
 
 (async () => {
   try {
+    await Promise.all([
+      document.fonts.load('400 48px "Lilita One"'),
+      document.fonts.load('400 32px "IM Fell English"'),
+    ]);
     await document.fonts.ready;
   } catch {}
   ensureSize();
-  window.render(1.0);
+  // Do NOT block page load with heavy initial render; still.mjs / render_shard.mjs invokes window.render(t)
   window.READY = true;
 })();
