@@ -38,6 +38,19 @@
       "critic_score": 8.58,
       "tokens_used": 6670,
       "privacy": "public"
+    },
+    {
+      "published_at": "2026-12-02T11:37:26.477810+00:00",
+      "video_id": "gLgf9XPHjS0",
+      "url": "https://youtube.com/shorts/gLgf9XPHjS0",
+      "topic": "Bongkar Rahasia Gambar AI Asli vs Palsu yang Bikin Kaget",
+      "title": "Bongkar Rahasia Gambar AI Asli vs Palsu #Shorts",
+      "archetype": "shocking_benchmark",
+      "style": "sci-fi-hologram-hud",
+      "million_view_score": 94,
+      "critic_score": 8.9,
+      "tokens_used": 6409,
+      "privacy": "public"
     }
   ]
 }
